@@ -183,7 +183,7 @@ class LoginWindow(QWidget):
         self.password_input.setPlaceholderText("γράψε password")
         self.password_input.setEchoMode(QLineEdit.Password)
         self.password_input.setMinimumHeight(44)
-
+        #sadasd
         self.login_button = QPushButton("Sign In")
         self.login_button.setMinimumHeight(48)
         self.login_button.setCursor(Qt.PointingHandCursor)
