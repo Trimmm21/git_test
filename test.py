@@ -89,7 +89,8 @@ class MainMenuWindow(QMainWindow):
         card_layout.addWidget(btn_reservations)
         card_layout.addSpacing(10)
         card_layout.addWidget(btn_logout)
-
+        ##test commit 1
+        
         layout.addStretch()
         layout.addWidget(title)
         layout.addWidget(subtitle)
@@ -273,5 +274,6 @@ class LoginWindow(QWidget):
 if __name__ == "__main__":
     app = QApplication(sys.argv)
     window = LoginWindow()
-    window.show()
+    window.show() 
     sys.exit(app.exec())
+
