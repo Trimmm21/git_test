@@ -90,7 +90,7 @@ class MainMenuWindow(QMainWindow):
         card_layout.addSpacing(10)
         card_layout.addWidget(btn_logout)
         ##test commit 1
-        
+
         layout.addStretch()
         layout.addWidget(title)
         layout.addWidget(subtitle)
@@ -161,7 +161,7 @@ class LoginWindow(QWidget):
             font-weight: bold;
             color: #111827;
         """)
-
+        print("test commit 2")
         subtitle = QLabel("Καλώς ήρθες στο Car Rental App")
         subtitle.setAlignment(Qt.AlignCenter)
         subtitle.setStyleSheet("""
