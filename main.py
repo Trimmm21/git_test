@@ -12,7 +12,7 @@ class MainDashboard(QMainWindow):
         self.setWindowTitle("Car Rental - Dashboard")
         self.resize(1280, 820)
 
-        # Mock data μόνο για το frontend preview
+        # ΜΟΝΟ 2 mock cars για preview
         self.cars = [
             {
                 "name": "Toyota Corolla",
@@ -26,17 +26,6 @@ class MainDashboard(QMainWindow):
                 "year": 2022
             },
             {
-                "name": "Mitsubishi Mirage",
-                "category": "City Compact",
-                "doors": 4,
-                "seats": 4,
-                "transmission": "Automatic",
-                "fuel": "Petrol",
-                "branch": "Piraeus Branch",
-                "status": "Available",
-                "year": 2021
-            },
-            {
                 "name": "Ford Fusion",
                 "category": "Full Size",
                 "doors": 4,
@@ -46,43 +35,9 @@ class MainDashboard(QMainWindow):
                 "branch": "Athens Airport",
                 "status": "Reserved",
                 "year": 2023
-            },
-            {
-                "name": "Nissan Altima",
-                "category": "Business Sedan",
-                "doors": 4,
-                "seats": 5,
-                "transmission": "Automatic",
-                "fuel": "Petrol",
-                "branch": "Athens South",
-                "status": "Available",
-                "year": 2022
-            },
-            {
-                "name": "Nissan Versa",
-                "category": "Economy",
-                "doors": 4,
-                "seats": 5,
-                "transmission": "Manual",
-                "fuel": "Petrol",
-                "branch": "Marousi Branch",
-                "status": "Maintenance",
-                "year": 2020
-            },
-            {
-                "name": "Kia Forte",
-                "category": "Intermediate",
-                "doors": 4,
-                "seats": 5,
-                "transmission": "Automatic",
-                "fuel": "Diesel",
-                "branch": "Athens West",
-                "status": "Available",
-                "year": 2023
             }
         ]
 
-        # Εξωτερικό μπλε background
         outer = QWidget()
         self.setCentralWidget(outer)
         outer_layout = QVBoxLayout(outer)
@@ -100,7 +55,6 @@ class MainDashboard(QMainWindow):
             }
         """)
 
-        # Κεντρικό shell
         app_shell = QFrame()
         app_shell.setObjectName("AppShell")
         app_shell.setStyleSheet("""
@@ -178,7 +132,6 @@ class MainDashboard(QMainWindow):
         logo_layout.addWidget(logo_sub)
         sidebar_layout.addWidget(logo_wrap)
 
-        # Μενού
         self.nav_group = QButtonGroup(self)
         self.nav_group.setExclusive(True)
 
@@ -204,34 +157,10 @@ class MainDashboard(QMainWindow):
         sidebar_layout.addWidget(btn_settings)
         sidebar_layout.addStretch()
 
-        help_box = QFrame()
-        help_box.setStyleSheet("""
-            QFrame {
-                background-color: #182233;
-                border-radius: 12px;
-                margin: 10px 14px 0 14px;
-            }
-        """)
-
-        help_layout = QVBoxLayout(help_box)
-        help_layout.setContentsMargins(14, 14, 14, 14)
-        help_layout.setSpacing(6)
-
-        help_title = QLabel("Quick Tip")
-        help_title.setStyleSheet("color: white; font-size: 13px; font-weight: 700;")
-
-        help_text = QLabel("Frontend mock layout για να κουμπώσει αργότερα με controller/backend.")
-        help_text.setWordWrap(True)
-        help_text.setStyleSheet("color: #aeb9ca; font-size: 11px;")
-
-        help_layout.addWidget(help_title)
-        help_layout.addWidget(help_text)
-        sidebar_layout.addWidget(help_box)
-
         shell_layout.addWidget(sidebar)
 
         # =========================
-        # Δεξί content
+        # Main content
         # =========================
         content = QWidget()
         content.setStyleSheet("background-color: transparent;")
@@ -294,10 +223,9 @@ class MainDashboard(QMainWindow):
 
         stats_row = QHBoxLayout()
         stats_row.setSpacing(12)
-        stats_row.addWidget(self.make_stat_chip("6 Cars"))
-        stats_row.addWidget(self.make_stat_chip("4 Available"))
+        stats_row.addWidget(self.make_stat_chip("2 Cars"))
+        stats_row.addWidget(self.make_stat_chip("1 Available"))
         stats_row.addWidget(self.make_stat_chip("1 Reserved"))
-        stats_row.addWidget(self.make_stat_chip("1 Maintenance"))
         stats_row.addStretch()
 
         banner_layout.addLayout(banner_top)
@@ -330,7 +258,7 @@ class MainDashboard(QMainWindow):
             background: transparent;
         """)
 
-        right_info = QLabel("Showing <b>6</b> vehicles")
+        right_info = QLabel("Showing <b>2</b> vehicles")
         right_info.setStyleSheet("""
             color: #556070;
             font-size: 14px;
@@ -338,36 +266,30 @@ class MainDashboard(QMainWindow):
         """)
 
         btn_filter = QPushButton("Filter")
-        btn_filter.setCursor(Qt.PointingHandCursor)
+        btn_filter.setEnabled(False)  # frontend only
         btn_filter.setStyleSheet("""
             QPushButton {
-                background-color: #eef4ff;
-                color: #2563eb;
-                border: 1px solid #d7e4ff;
+                background-color: #eef1f5;
+                color: #8a94a6;
+                border: 1px solid #dde3ec;
                 border-radius: 10px;
                 padding: 9px 16px;
                 font-size: 13px;
                 font-weight: 700;
             }
-            QPushButton:hover {
-                background-color: #e5efff;
-            }
         """)
 
         btn_new = QPushButton("New Reservation")
-        btn_new.setCursor(Qt.PointingHandCursor)
+        btn_new.setEnabled(False)  # frontend only
         btn_new.setStyleSheet("""
             QPushButton {
-                background-color: #2563eb;
-                color: white;
+                background-color: #dbe3ef;
+                color: #7b8795;
                 border: none;
                 border-radius: 10px;
                 padding: 10px 18px;
                 font-size: 13px;
                 font-weight: 700;
-            }
-            QPushButton:hover {
-                background-color: #1d4ed8;
             }
         """)
 
@@ -379,7 +301,7 @@ class MainDashboard(QMainWindow):
 
         content_layout.addWidget(toolbar)
 
-        # Scroll area με cards
+        # Scroll area
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
         scroll.setStyleSheet("""
@@ -477,7 +399,6 @@ class MainDashboard(QMainWindow):
         layout.setContentsMargins(18, 18, 18, 18)
         layout.setSpacing(12)
 
-        # Πάνω μέρος κάρτας
         top_row = QHBoxLayout()
 
         name_wrap = QVBoxLayout()
@@ -531,7 +452,6 @@ class MainDashboard(QMainWindow):
         top_row.addStretch()
         top_row.addWidget(status_badge)
 
-        # Placeholder εικόνας
         image_box = QFrame()
         image_box.setFixedHeight(92)
         image_box.setStyleSheet("""
@@ -559,7 +479,6 @@ class MainDashboard(QMainWindow):
 
         image_layout.addWidget(placeholder)
 
-        # Specs chips
         chips_row = QHBoxLayout()
         chips_row.setSpacing(8)
 
@@ -569,7 +488,6 @@ class MainDashboard(QMainWindow):
         chips_row.addWidget(self.make_small_chip(car["fuel"]))
         chips_row.addStretch()
 
-        # Branch info
         info_wrap = QVBoxLayout()
         info_wrap.setSpacing(4)
 
@@ -591,7 +509,6 @@ class MainDashboard(QMainWindow):
         info_wrap.addWidget(branch)
         info_wrap.addWidget(extra)
 
-        # Κάτω κουμπιά
         bottom_row = QHBoxLayout()
         bottom_row.setSpacing(10)
 
