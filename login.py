@@ -1,10 +1,14 @@
 import sys
+import mysql.connector
 from PySide6.QtWidgets import (
     QApplication, QWidget, QLabel, QLineEdit, QPushButton,
     QVBoxLayout, QFrame, QMessageBox
 )
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QPixmap
+from back_end import authentication as auth
+from main_user import MainDashboard
+
 
 class LoginWindow(QWidget):
     def __init__(self):
@@ -186,12 +190,16 @@ class LoginWindow(QWidget):
     def handle_login(self):
         email = self.email_input.text().strip()
         password = self.password_input.text().strip()
+        response,message,role = auth.authenticate_user(email, password)
+        print(response)
+        if response:
+            QMessageBox.information(self, "Login Success", f"Welcome back! Your role is: {role}")
+        else:
+            QMessageBox.warning(self, "Login Failed", message)
+            
 
-        if not email or not password:
-            QMessageBox.warning(self, "Error", "Fill in all fields.")
-            return
 
-        QMessageBox.information(self, "Login", "Temporary login success.")
+       
 
     def handle_register(self):
         QMessageBox.information(self, "Register", "Temporary register screen.")
