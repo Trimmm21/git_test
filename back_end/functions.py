@@ -17,7 +17,6 @@ def ConnectDB():
 
 def CheckCarExists(car: classes.Car):
     db_conn = ConnectDB()
-    if not db_conn: return False
     conn, db = db_conn
     try:
         query = "select * from cars where license_plate=%s"
@@ -28,12 +27,11 @@ def CheckCarExists(car: classes.Car):
         print(f"Σφάλμα CheckCarExists: {err}")
         return False
     finally:
-        if db: db.close()
-        if conn: conn.close()
+     db.close()
+     conn.close()
 
 def GetCars():
     db_conn = ConnectDB()
-    if not db_conn: return [] # Αν δεν μπει στη βάση, γυρνάει κενή λίστα (δεν κρασάρει)
     conn, db = db_conn
     try:
         query = "select * from cars;"
@@ -44,12 +42,11 @@ def GetCars():
         print(f"Σφάλμα GetCars: {err}")
         return []
     finally:
-        if db: db.close()
-        if conn: conn.close()
+        db.close()
+        conn.close()
 
 def CreateCar(car: classes.Car):
     db_conn = ConnectDB()
-    if not db_conn: return False
     conn, db = db_conn
     try:
         if CheckCarExists(car):
@@ -63,12 +60,11 @@ def CreateCar(car: classes.Car):
         print(f"Σφάλμα CreateCar: {err}")
         return False
     finally:
-        if db: db.close()
-        if conn: conn.close()
+        db.close()
+        conn.close()
 
 def FilterCars(price: float, year: int, cc: int , horses: int):
     db_conn = ConnectDB()
-    if not db_conn: return []
     conn, db = db_conn
     try:
         query = "select * from cars where 1=1"
@@ -83,12 +79,11 @@ def FilterCars(price: float, year: int, cc: int , horses: int):
         print(f"Σφάλμα FilterCars: {err}")
         return []
     finally:
-        if db: db.close()
-        if conn: conn.close()
+        db.close()
+        conn.close()
 
 def CheckUserExists(user: classes.User):
     db_conn = ConnectDB()
-    if not db_conn: return False
     conn, db = db_conn
     try:
         query = "select * from users where email=%s"
@@ -99,12 +94,11 @@ def CheckUserExists(user: classes.User):
         print(f"Σφάλμα CheckUserExists: {err}")
         return False
     finally:
-        if db: db.close()
-        if conn: conn.close()
+        db.close()
+        conn.close()
 
 def CreateUser(user: classes.User):
     db_conn = ConnectDB()
-    if not db_conn: return False
     conn, db = db_conn
     try:
         if CheckUserExists(user):
@@ -117,12 +111,11 @@ def CreateUser(user: classes.User):
         print(f"Σφάλμα CreateUser: {err}")
         return False
     finally:
-        if db: db.close()
-        if conn: conn.close()
+        db.close()
+        conn.close()
 
 def DeleteCar(car: classes.Car):
     db_conn = ConnectDB()
-    if not db_conn: return False
     conn, db = db_conn
     try:
         if not CheckCarExists(car):
@@ -135,5 +128,5 @@ def DeleteCar(car: classes.Car):
         print(f"Σφάλμα DeleteCar: {err}")
         return False
     finally:
-        if db: db.close()
-        if conn: conn.close()
+        db.close()
+        conn.close()

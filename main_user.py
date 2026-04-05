@@ -494,7 +494,7 @@ class MainDashboard(QMainWindow):
         info_wrap.addWidget(extra)
 
         bottom_row = QHBoxLayout()
-        bottom_row.setSpacing(10)
+        bottom_row.setSpacing(15) # Βάλαμε λίγο παραπάνω κενό
 
         btn_details = QPushButton("Details")
         btn_details.setCursor(Qt.PointingHandCursor)
@@ -545,8 +545,21 @@ class MainDashboard(QMainWindow):
                 }
             """)
 
+        # ΓΙΑΤΙ ΤΟ ΠΡΟΣΘΕΣΑΜΕ: Φτιάχνουμε το ταμπελάκι της τιμής 
+        # Τραβάει το car["price"] και του κολλάει το € και το / day
+        price_label = QLabel(f"€{car['price']} <span style='color: #6b7788; font-size: 12px; font-weight: 500;'>/ day</span>")
+        price_label.setStyleSheet("""
+            color: #1d2736;
+            font-size: 18px;
+            font-weight: 800;
+            background: transparent;
+        """)
+
         bottom_row.addWidget(btn_details)
         bottom_row.addStretch()
+        
+        # ΠΡΟΣΘΗΚΗ: Βάζουμε την τιμή δίπλα στο κουμπί Select!
+        bottom_row.addWidget(price_label) 
         bottom_row.addWidget(btn_select)
 
         layout.addLayout(top_row)
